@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío Office - Escuela Técnica</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Luces animadas de fondo -->
+    <div class="bg-orb orb-word"></div>
+    <div class="bg-orb orb-excel"></div>
+    <div class="bg-orb orb-ppt"></div>
+
+    <!-- PANTALLA DE INICIO -->
+    <div class="glass-card" id="start-screen">
+        <div class="school-banner">
+            <div class="logo-medallion">
+                <img src="img/logo_escuela.png" alt="Logo Escuela Técnica">
+            </div>
+            <div class="school-titles">
+                <span class="school-tag">EXPO TÉCNICA</span>
+                <h2>ESCUELA TÉCNICA</h2>
+            </div>
+        </div>
+
+        <div class="hero-title">
+            <span class="trophy-glow">🏆</span>
+            <h1>DESAFÍO <span>OFFICE</span></h1>
+        </div>
+        
+        <p class="subtitle">Poné a prueba tus reflejos y conocimientos en herramientas digitales antes de que el reloj llegue a cero.</p>
+
+        <!-- Tarjetas estilo App de Microsoft -->
+        <div class="app-showcase">
+            <div class="app-tile tile-word">
+                <div class="tile-letter">W</div>
+                <span>Word</span>
+            </div>
+            <div class="app-tile tile-excel">
+                <div class="tile-letter">X</div>
+                <span>Excel</span>
+            </div>
+            <div class="app-tile tile-ppt">
+                <div class="tile-letter">P</div>
+                <span>PowerPoint</span>
+            </div>
+        </div>
+
+        <div class="rules-pill">
+            <span>⏱️ 15 seg por pregunta</span>
+            <span class="dot">•</span>
+            <span>🎲 10 preguntas al azar</span>
+        </div>
+
+        <button class="btn-arcade" onclick="startGame()">
+            <span>▶ ¡JUGAR AHORA!</span>
+        </button>
+    </div>
+
+    <!-- PANTALLA DE JUEGO -->
+    <div class="glass-card hidden" id="game-screen">
+        <div class="top-bar">
+            <div class="mini-brand">
+                <img src="img/logo_escuela.png" alt="Logo">
+                <span>ESCUELA TÉCNICA</span>
+            </div>
+            <div id="app-badge" class="app-tag">WORD</div>
+        </div>
+
+        <div class="hud">
+            <div class="hud-box">
+                <span class="hud-label">PREGUNTA</span>
+                <span class="hud-val" id="q-num">1/10</span>
+            </div>
+            <div class="timer-ring">
+                <span>⏱️ <strong id="time">15</strong>s</span>
+            </div>
+            <div class="hud-box">
+                <span class="hud-label">PUNTAJE</span>
+                <span class="hud-val score-glow" id="score">0</span>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <div class="question" id="question-text">Cargando pregunta...</div>
+        </div>
+
+        <div class="options" id="options-box"></div>
+    </div>
+
+    <!-- PANTALLA FINAL -->
+    <div class="glass-card hidden" id="end-screen">
+        <div class="school-banner">
+            <div class="logo-medallion">
+                <img src="img/logo_escuela.png" alt="Logo Escuela Técnica">
+            </div>
+            <div class="school-titles">
+                <span class="school-tag">STAND DE INFORMÁTICA</span>
+                <h2>ESCUELA TÉCNICA</h2>
+            </div>
+        </div>
+
+        <h1 class="end-title">🎉 ¡DESAFÍO COMPLETADO!</h1>
+        <p class="subtitle">Puntuación obtenida en la partida:</p>
+        
+        <div class="score-pedestal">
+            <div class="final-score" id="final-score">0 pts</div>
+            <div class="rank" id="rank-text">Nivel: Aprendiz</div>
+        </div>
+
+        <button class="btn-arcade" onclick="startGame()">
+            <span>🔄 VOLVER A JUGAR</span>
+        </button>
+    </div>
+
+    <script src="juego.js"></script>
+</body>
+</html>

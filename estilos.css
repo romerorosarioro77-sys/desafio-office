@@ -1,0 +1,494 @@
+:root {
+    --word: #2b579a;
+    --excel: #217346;
+    --ppt: #d24726;
+    --tech-blue: #0284c7;
+    --tech-cyan: #06b6d4;
+    --tech-dark: #0c4a6e;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    margin: 0;
+    /* Fondo estilo Blueprint (Plano de Ingeniería) luminoso y vibrante */
+    background-color: #0369a1;
+    background-image: 
+        radial-gradient(circle at 50% 25%, #38bdf8 0%, #0284c7 45%, #0c4a6e 100%),
+        linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-blend-mode: overlay, normal, normal, normal, normal;
+    background-size: 100% 100%, 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+    color: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Engranaje técnico gigante girando suavemente en el fondo */
+body::before {
+    content: "⚙️";
+    position: fixed;
+    font-size: 380px;
+    opacity: 0.09;
+    top: -70px;
+    right: -70px;
+    z-index: 0;
+    pointer-events: none;
+    animation: spinSlow 45s linear infinite;
+}
+
+body::after {
+    content: "⚙️";
+    position: fixed;
+    font-size: 260px;
+    opacity: 0.08;
+    bottom: -50px;
+    left: -50px;
+    z-index: 0;
+    pointer-events: none;
+    animation: spinSlow 35s linear infinite reverse;
+}
+
+@keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.bg-orb { display: none; }
+
+/* Tarjeta principal luminosa estilo Consola Técnica */
+.glass-card {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.96);
+    width: 100%;
+    max-width: 760px;
+    border-radius: 28px;
+    border: 4px solid #7dd3fc;
+    box-shadow: 0 25px 50px rgba(7, 89, 133, 0.55), 0 0 0 8px rgba(255, 255, 255, 0.15);
+    padding: 36px;
+    text-align: center;
+    overflow: hidden;
+    animation: cardEntrance 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Franja superior industrial tricolor (Word, Excel, PowerPoint) */
+.glass-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 12px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #0284c7, #0284c7 18px,
+        #38bdf8 18px, #38bdf8 36px
+    );
+}
+
+@keyframes cardEntrance {
+    from { opacity: 0; transform: translateY(18px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ================= ENCABEZADO ESCUELA TÉCNICA PROTAGONISTA ================= */
+.school-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%);
+    border: 3px solid #38bdf8;
+    padding: 18px 30px;
+    border-radius: 24px;
+    margin-top: 8px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 25px rgba(2, 132, 199, 0.35);
+}
+
+.logo-medallion {
+    width: 110px;
+    height: 110px;
+    min-width: 110px;
+    background: #ffffff;
+    border-radius: 50%;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.25), 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.logo-medallion img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.school-titles {
+    text-align: left;
+}
+
+.school-tag {
+    display: inline-block;
+    background: #fbbf24;
+    color: #0f172a;
+    padding: 3px 12px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+.school-titles h2 {
+    margin: 0;
+    font-size: 2.35rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 1px;
+    line-height: 1.05;
+    text-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Título del juego */
+.hero-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.trophy-glow {
+    font-size: 2.6rem;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+h1 span {
+    background: linear-gradient(90deg, var(--word), var(--excel), var(--ppt));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 1.12rem;
+    color: #475569;
+    font-weight: 600;
+    max-width: 550px;
+    margin: 0 auto 24px auto;
+    line-height: 1.45;
+}
+
+/* Tarjetas visuales W - X - P */
+.app-showcase {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.app-tile {
+    width: 120px;
+    padding: 16px 10px;
+    border-radius: 18px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease;
+}
+
+.app-tile:hover {
+    transform: translateY(-5px);
+}
+
+.tile-letter {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 8px auto;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: white;
+}
+
+.app-tile span {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #1e293b;
+}
+
+.tile-word .tile-letter { background: linear-gradient(135deg, #2b579a, #3b82f6); }
+.tile-excel .tile-letter { background: linear-gradient(135deg, #217346, #10b981); }
+.tile-ppt .tile-letter { background: linear-gradient(135deg, #d24726, #f97316); }
+
+.rules-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    color: #0369a1;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.btn-arcade {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: white;
+    border: none;
+    padding: 18px 46px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #0c4a6e, 0 14px 25px rgba(2, 132, 199, 0.4);
+    transition: all 0.15s ease;
+}
+
+.btn-arcade:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+}
+
+.btn-arcade:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #0c4a6e;
+}
+/* ================= PANTALLA DE JUEGO ================= */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f0f9ff;
+    border: 2px solid #bae6fd;
+    padding: 10px 18px;
+    border-radius: 18px;
+    margin-bottom: 16px;
+    margin-top: 6px;
+}
+
+.mini-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 900;
+    font-size: 1.25rem;
+    color: #0c4a6e;
+    letter-spacing: 0.5px;
+}
+
+.mini-brand img {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    padding: 3px;
+    border: 2px solid #0284c7;
+    box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
+}
+
+.app-tag {
+    padding: 8px 20px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 900;
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0c4a6e;
+    padding: 12px 24px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 18px rgba(12, 74, 110, 0.25);
+}
+
+.hud-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hud-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #7dd3fc;
+    letter-spacing: 1px;
+}
+
+.hud-val {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #ffffff;
+}
+
+.score-glow {
+    color: #fbbf24;
+}
+
+.timer-ring {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    padding: 8px 22px;
+    border-radius: 50px;
+    font-size: 1.25rem;
+    color: white;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.5);
+    border: 2px solid #ffffff;
+}
+
+.question-box {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-left: 8px solid #0284c7;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 22px;
+    min-height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.question {
+    font-size: 1.38rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.4;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.opt-btn {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-bottom: 6px solid #94a3b8;
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 1.08rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 82px;
+}
+
+.opt-btn:hover {
+    background: #e0f2fe;
+    border-color: #0284c7;
+    border-bottom-color: #0369a1;
+    transform: translateY(-2px);
+}
+
+.opt-btn.correct {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: white;
+    border-color: #047857;
+    border-bottom-color: #065f46;
+}
+
+.opt-btn.wrong {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    color: white;
+    border-color: #b91c1c;
+    border-bottom-color: #991b1b;
+}
+
+.reveal-img {
+    width: 100%;
+    max-width: 160px;
+    height: 90px;
+    object-fit: contain;
+    background: white;
+    border-radius: 10px;
+    padding: 5px;
+    margin-top: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ================= PANTALLA FINAL ================= */
+.end-title {
+    font-size: 2.1rem;
+    margin-bottom: 8px;
+    color: #0f172a;
+}
+
+.score-pedestal {
+    background: #f0f9ff;
+    border: 2px solid #7dd3fc;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 15px auto 25px auto;
+    max-width: 380px;
+}
+
+.final-score {
+    font-size: 3.8rem;
+    font-weight: 900;
+    color: #0284c7;
+    line-height: 1.1;
+}
+
+.rank {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #0c4a6e;
+    background: #fde047;
+    padding: 6px 18px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 580px) {
+    .options { grid-template-columns: 1fr; }
+    .school-banner { flex-direction: column; text-align: center; }
+    .school-titles { text-align: center; }
+    h1 { font-size: 2rem; }
+}
