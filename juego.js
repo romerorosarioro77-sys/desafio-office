@@ -86,7 +86,7 @@ function startGame() {
 
 function loadQuestion() {
     locked = false;
-    timeLeft = 15;
+    timeLeft = 25;
     document.getElementById('time').innerText = timeLeft;
     document.getElementById('q-num').innerText = `${current + 1}/${questions.length}`;
     document.getElementById('score').innerText = score;
